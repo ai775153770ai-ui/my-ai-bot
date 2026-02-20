@@ -1,0 +1,28 @@
+name: Daily AI News Post
+
+on:
+  schedule:
+    - cron: '0 9 * * *'  # سيتم التشغيل يومياً الساعة 9 صباحاً (توقيت UTC)
+  workflow_dispatch:      # يسمح لك بتشغيل البوت يدوياً للتجربة
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Set up Python
+        uses: actions/setup-python@v2
+        with:
+          python-version: '3.9'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Bot
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python bot.py
